@@ -1,63 +1,29 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import "./App.css";
+import TodoInput from "./components/todo/TodoInput";
+import TodoList from "./components/todo/TodoList";
+import Timer from "./components/timer/Timer";
+import StopWatch from "./components/stopwatch/StopWatch";
+import Clock from "./components/clock/Clock";
 
 function App() {
   const [todo, setTodo] = useState([
     {
-      id: Number(new Date()),
+      // id: Date.now(), // 왜 에러나는지 이해가 안갑니다 컴포넌트로 변경한후 에러납니다
+      id: 1,
       content: "todo-list"
     }
   ]);
 
   return (
     <>
+      <Timer />
+      <StopWatch />
+      <Clock />
+
       <TodoInput setTodo={setTodo} />
       <TodoList todo={todo} setTodo={setTodo} />
     </>
   );
 }
-
-const TodoInput = ({ setTodo }) => {
-  const inputRef = useRef(null);
-  const addTodo = () => {
-    const newTodo = {
-      id: Number(new Date()),
-      content: inputRef.current.value
-    };
-    setTodo((prev) => [...prev, newTodo]);
-  };
-
-  return (
-    <>
-      <input type="text" ref={inputRef} className="border border-blue-100" />
-      <button onClick={addTodo}>추가</button>
-    </>
-  );
-};
-
-const TodoList = ({ todo, setTodo }) => {
-  return (
-    <ul>
-      {todo.map((el) => (
-        <Todo key={el.id} todo={el} setTodo={setTodo} />
-      ))}
-    </ul>
-  );
-};
-
-const Todo = ({ todo, setTodo }) => {
-  return (
-    <li>
-      {todo.content}
-      <button
-        onClick={() => {
-          setTodo((prev) => prev.filter((el) => el.id !== todo.id));
-        }}
-      >
-        삭제
-      </button>
-    </li>
-  );
-};
-
 export default App;
